@@ -101,6 +101,8 @@ The e2e test starts Vercel Dev and mocks `/api/chat`, so it verifies the chat fl
 
 ## Deployment
 
+Live app: [https://chatbot-delta-smoky-90.vercel.app/](https://chatbot-delta-smoky-90.vercel.app/)
+
 ### First-time setup
 
 ```bash
