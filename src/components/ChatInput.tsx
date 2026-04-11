@@ -1,4 +1,4 @@
-import { useState, useRef, type KeyboardEvent, type FormEvent } from 'react';
+import { useState, useRef, type KeyboardEvent, type SyntheticEvent } from 'react';
 
 interface Props {
   onSend: (message: string) => void;
@@ -18,8 +18,7 @@ export function ChatInput({ onSend, onStop, isLoading }: Props) {
     ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`;
   }
 
-  function handleSubmit(e?: FormEvent) {
-    e?.preventDefault();
+  function submitMessage() {
     const trimmed = value.trim();
     if (!trimmed || isLoading) return;
     onSend(trimmed);
@@ -30,11 +29,16 @@ export function ChatInput({ onSend, onStop, isLoading }: Props) {
     }
   }
 
+  function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    submitMessage();
+  }
+
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
     // Enter submits; Shift+Enter inserts a newline
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      handleSubmit();
+      submitMessage();
     }
   }
 
