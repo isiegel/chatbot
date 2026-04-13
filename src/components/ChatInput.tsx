@@ -1,4 +1,4 @@
-import { useState, useRef, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { memo, useState, useRef, type KeyboardEvent, type SyntheticEvent } from 'react';
 
 interface Props {
   onSend: (message: string) => void;
@@ -6,7 +6,7 @@ interface Props {
   isLoading: boolean;
 }
 
-export function ChatInput({ onSend, onStop, isLoading }: Props) {
+function ChatInputBase({ onSend, onStop, isLoading }: Props) {
   const [value, setValue] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -107,3 +107,5 @@ export function ChatInput({ onSend, onStop, isLoading }: Props) {
     </div>
   );
 }
+
+export const ChatInput = memo(ChatInputBase);

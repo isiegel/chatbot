@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import type { Message } from '../types';
 
 // ── Typing indicator (animated dots while the first chunk hasn't arrived) ──
@@ -40,7 +40,7 @@ function EmptyState() {
 }
 
 // ── Individual message ─────────────────────────────────────────────────────
-function MessageBubble({
+function MessageBubbleBase({
   message,
   isStreaming,
 }: {
@@ -71,13 +71,15 @@ function MessageBubble({
   );
 }
 
+const MessageBubble = memo(MessageBubbleBase);
+
 // ── MessageList ────────────────────────────────────────────────────────────
 interface Props {
   messages: Message[];
   isLoading: boolean;
 }
 
-export function MessageList({ messages, isLoading }: Props) {
+function MessageListBase({ messages, isLoading }: Props) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to the newest content
@@ -114,3 +116,5 @@ export function MessageList({ messages, isLoading }: Props) {
     </div>
   );
 }
+
+export const MessageList = memo(MessageListBase);
