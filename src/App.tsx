@@ -1,7 +1,7 @@
-import { useChat } from './hooks/useChat';
-import { MessageList } from './components/MessageList';
-import { ChatInput } from './components/ChatInput';
 import './App.css';
+import { ChatInput } from './components/ChatInput';
+import { MessageList } from './components/MessageList';
+import { useChat } from './hooks/useChat';
 
 export default function App() {
   const {
@@ -19,8 +19,10 @@ export default function App() {
       {/* ── Header ── */}
       <header className="chat-header">
         <div className="chat-header__brand">
-          <span className="chat-header__logo" aria-hidden="true">✦</span>
-          <span className="chat-header__title">Claude Chat</span>
+          <span className="chat-header__logo" aria-hidden="true">
+            ✦
+          </span>
+          <span className="chat-header__title">Chat</span>
         </div>
 
         {messages.length > 0 && (
