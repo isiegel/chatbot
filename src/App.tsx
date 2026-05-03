@@ -22,7 +22,7 @@ export default function App() {
           <span className="chat-header__logo" aria-hidden="true">
             ✦
           </span>
-          <span className="chat-header__title">Chat</span>
+          <span className="chat-header__title">AI Assistant</span>
         </div>
 
         {messages.length > 0 && (
